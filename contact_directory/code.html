@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ConnectPro | Contact Directory</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        ::-webkit-scrollbar {
+            width: 4px;
+        }
+        ::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #d1d5db;
+            border-radius: 10px;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary": "#041627",
+                        "tertiary": "#001727",
+                        "on-secondary-container": "#00743a",
+                        "on-tertiary-fixed": "#001d31",
+                        "surface-container-lowest": "#ffffff",
+                        "on-tertiary-container": "#3398da",
+                        "on-surface": "#191c1d",
+                        "surface-container": "#edeeef",
+                        "surface": "#f8f9fa",
+                        "on-error-container": "#93000a",
+                        "surface-variant": "#e1e3e4",
+                        "on-error": "#ffffff",
+                        "error": "#ba1a1a",
+                        "surface-container-low": "#f3f4f5",
+                        "outline": "#74777d",
+                        "on-background": "#191c1d",
+                        "secondary-container": "#6bfe9c",
+                        "tertiary-fixed-dim": "#92ccff",
+                        "outline-variant": "#c4c6cd",
+                        "on-secondary-fixed-variant": "#005228",
+                        "surface-dim": "#d9dadb",
+                        "inverse-on-surface": "#f0f1f2",
+                        "secondary": "#006d37",
+                        "inverse-primary": "#b7c8de",
+                        "primary-fixed": "#d2e4fb",
+                        "on-secondary": "#ffffff",
+                        "tertiary-fixed": "#cce5ff",
+                        "on-primary-container": "#8192a7",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#44474c",
+                        "inverse-surface": "#2e3132",
+                        "on-secondary-fixed": "#00210c",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-tint": "#4f6073",
+                        "surface-bright": "#f8f9fa",
+                        "error-container": "#ffdad6",
+                        "background": "#f8f9fa",
+                        "primary-container": "#1a2b3c",
+                        "tertiary-container": "#002c47",
+                        "on-tertiary": "#ffffff",
+                        "on-primary-fixed-variant": "#38485a",
+                        "secondary-fixed": "#6bfe9c",
+                        "on-primary-fixed": "#0b1d2d",
+                        "on-tertiary-fixed-variant": "#004b73",
+                        "secondary-fixed-dim": "#4ae183"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "xl": "32px",
+                        "margin": "16px",
+                        "xs": "4px",
+                        "sm": "8px",
+                        "lg": "24px",
+                        "gutter": "12px",
+                        "base": "8px",
+                        "md": "16px"
+                    },
+                    "fontFamily": {
+                        "body-lg": ["Inter"],
+                        "body-sm": ["Inter"],
+                        "h1": ["Inter"],
+                        "h3": ["Inter"],
+                        "body-md": ["Inter"],
+                        "h2": ["Inter"],
+                        "label-caps": ["Inter"]
+                    },
+                    "fontSize": {
+                        "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                        "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "h3": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                        "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                        "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                        "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background font-body-md text-on-background antialiased min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-md h-16 bg-surface dark:bg-surface-dim shadow-[0px_4px_12px_rgba(26,43,60,0.08)]">
+<div class="flex items-center gap-md">
+<button class="transition-all duration-200 active:scale-95 text-primary dark:text-primary-fixed">
+<span class="material-symbols-outlined" data-icon="menu">menu</span>
+</button>
+<h1 class="font-h2 text-h2 font-bold text-primary dark:text-primary-fixed">ConnectPro</h1>
+</div>
+<div class="flex items-center gap-md">
+<div class="w-8 h-8 rounded-full overflow-hidden border border-outline-variant">
+<img alt="User profile photo" class="w-full h-full object-cover" data-alt="A professional headshot of a corporate executive in a modern office environment. The subject is a male professional with a confident expression, captured with soft natural lighting coming from large windows. The overall aesthetic is clean, bright, and professional, utilizing a high-key lighting style to match a sophisticated CRM application interface." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBxpb-tbPjl_3SKNV03qNN9QIbt82ljmEzN_KyeuI7_otMUjD0ZZfWaqgzOLTecpmIfWJIzCBWFZ9r8BfbKzoeRioFMv6JPLtLmZfpIAtcAU4w4s6TsWyr9kPRBuQCA8hzsvPx0TQcNlgJ9e2dzBdfH8xmen-8AbpZlxGtRtUxREH6sSpVwXygCHmIcePNpwzHZ0sxxj_zD_U26jPo3A7acJTXX3yAs42idIkOv01xuu7rOWuwrMoBpR7J4VCN4bSs5wty8xTkUj-M"/>
+</div>
+</div>
+</header>
+<main class="pt-20 px-md max-w-2xl mx-auto relative flex">
+<!-- Content Canvas -->
+<div class="flex-1">
+<!-- Search & Filter Bar -->
+<div class="sticky top-16 z-40 bg-background py-md">
+<div class="flex items-center gap-sm bg-surface-container-lowest border border-outline-variant rounded-xl px-md py-sm shadow-[0px_4px_12px_rgba(26,43,60,0.08)] focus-within:ring-2 focus-within:ring-primary transition-all duration-200">
+<span class="material-symbols-outlined text-outline" data-icon="search">search</span>
+<input class="bg-transparent border-none focus:ring-0 w-full text-body-md placeholder:text-outline" placeholder="Search contacts, companies..." type="text"/>
+<button class="p-xs hover:bg-surface-container-high rounded-full transition-colors">
+<span class="material-symbols-outlined text-primary" data-icon="filter_list">filter_list</span>
+</button>
+</div>
+<!-- Quick Filters -->
+<div class="flex gap-xs mt-md overflow-x-auto no-scrollbar">
+<span class="bg-secondary-container text-on-secondary-container px-md py-1 rounded-full text-label-caps whitespace-nowrap cursor-pointer">Recently Added</span>
+<span class="bg-surface-variant text-on-surface-variant px-md py-1 rounded-full text-label-caps whitespace-nowrap cursor-pointer hover:bg-outline-variant transition-colors">Company</span>
+<span class="bg-surface-variant text-on-surface-variant px-md py-1 rounded-full text-label-caps whitespace-nowrap cursor-pointer hover:bg-outline-variant transition-colors">Date</span>
+<span class="bg-surface-variant text-on-surface-variant px-md py-1 rounded-full text-label-caps whitespace-nowrap cursor-pointer hover:bg-outline-variant transition-colors">Location</span>
+</div>
+</div>
+<!-- Contact List Group A -->
+<div class="mt-lg">
+<h2 class="text-label-caps text-outline mb-md uppercase tracking-widest px-sm">A</h2>
+<div class="space-y-sm">
+<!-- Contact Card -->
+<div class="group bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(26,43,60,0.08)] flex items-center justify-between border border-transparent hover:border-outline-variant transition-all duration-200 active:scale-[0.98]">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-h3">
+                                AA
+                            </div>
+<div>
+<h3 class="font-h3 text-primary">Alexander Arnault</h3>
+<p class="text-body-sm text-outline">LVMH • Executive Director</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface text-primary border border-outline-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface text-primary border border-outline-variant hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-all">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+</div>
+</div>
+<div class="group bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(26,43,60,0.08)] flex items-center justify-between border border-transparent hover:border-outline-variant transition-all duration-200 active:scale-[0.98]">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-on-tertiary-fixed-variant text-tertiary-fixed flex items-center justify-center font-h3">
+                                AS
+                            </div>
+<div>
+<h3 class="font-h3 text-primary">Alice Sterling</h3>
+<p class="text-body-sm text-outline">Nexus Venture • Partner</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface text-primary border border-outline-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface text-primary border border-outline-variant hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-all">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Contact List Group B -->
+<div class="mt-xl">
+<h2 class="text-label-caps text-outline mb-md uppercase tracking-widest px-sm">B</h2>
+<div class="space-y-sm">
+<div class="group bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(26,43,60,0.08)] flex items-center justify-between border border-transparent hover:border-outline-variant transition-all duration-200 active:scale-[0.98]">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-on-secondary-fixed-variant text-secondary-fixed flex items-center justify-center font-h3">
+                                BW
+                            </div>
+<div>
+<h3 class="font-h3 text-primary">Benjamin Wright</h3>
+<p class="text-body-sm text-outline">CloudScale • CTO</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface text-primary border border-outline-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface text-primary border border-outline-variant hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-all">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+<!-- Contact List Group C -->
+<div class="mt-xl">
+<h2 class="text-label-caps text-outline mb-md uppercase tracking-widest px-sm">C</h2>
+<div class="space-y-sm">
+<div class="group bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(26,43,60,0.08)] flex items-center justify-between border border-transparent hover:border-outline-variant transition-all duration-200 active:scale-[0.98]">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-primary-container text-on-primary-container flex items-center justify-center font-h3">
+                                CC
+                            </div>
+<div>
+<h3 class="font-h3 text-primary">Cassandra Chen</h3>
+<p class="text-body-sm text-outline">Horizon Design • Principal</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface text-primary border border-outline-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface text-primary border border-outline-variant hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-all">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+</div>
+</div>
+<div class="group bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(26,43,60,0.08)] flex items-center justify-between border border-transparent hover:border-outline-variant transition-all duration-200 active:scale-[0.98]">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-full bg-on-tertiary-fixed-variant text-tertiary-fixed flex items-center justify-center font-h3">
+                                CH
+                            </div>
+<div>
+<h3 class="font-h3 text-primary">Curtis Hoffman</h3>
+<p class="text-body-sm text-outline">Steel Ventures • Analyst</p>
+</div>
+</div>
+<div class="flex items-center gap-sm">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface text-primary border border-outline-variant hover:bg-secondary-container hover:text-on-secondary-container transition-all">
+<span class="material-symbols-outlined" data-icon="call">call</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-surface text-primary border border-outline-variant hover:bg-tertiary-fixed hover:text-on-tertiary-fixed transition-all">
+<span class="material-symbols-outlined" data-icon="mail">mail</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Alphabetical Index -->
+<aside class="sticky top-40 h-[calc(100vh-160px)] flex flex-col items-center justify-start gap-xs ml-md py-xl text-outline font-label-caps text-[10px]">
+<a class="hover:text-primary" href="#">A</a>
+<a class="hover:text-primary" href="#">B</a>
+<a class="text-primary font-bold bg-secondary-container px-1 rounded" href="#">C</a>
+<a class="hover:text-primary" href="#">D</a>
+<a class="hover:text-primary" href="#">E</a>
+<a class="hover:text-primary" href="#">F</a>
+<a class="hover:text-primary" href="#">G</a>
+<a class="hover:text-primary" href="#">H</a>
+<a class="hover:text-primary" href="#">I</a>
+<a class="hover:text-primary" href="#">J</a>
+<a class="hover:text-primary" href="#">K</a>
+<a class="hover:text-primary" href="#">L</a>
+<a class="hover:text-primary" href="#">M</a>
+<a class="hover:text-primary" href="#">N</a>
+<a class="hover:text-primary" href="#">O</a>
+<a class="hover:text-primary" href="#">P</a>
+<a class="hover:text-primary" href="#">Q</a>
+<a class="hover:text-primary" href="#">R</a>
+<a class="hover:text-primary" href="#">S</a>
+<a class="hover:text-primary" href="#">T</a>
+<a class="hover:text-primary" href="#">U</a>
+<a class="hover:text-primary" href="#">V</a>
+<a class="hover:text-primary" href="#">W</a>
+<a class="hover:text-primary" href="#">X</a>
+<a class="hover:text-primary" href="#">Y</a>
+<a class="hover:text-primary" href="#">Z</a>
+</aside>
+</main>
+<!-- Floating Action Button (FAB) -->
+<button class="fixed bottom-24 right-md w-14 h-14 bg-secondary text-on-secondary rounded-full flex items-center justify-center shadow-lg transition-transform duration-200 active:scale-90 z-50">
+<span class="material-symbols-outlined text-[32px]" data-icon="add">add</span>
+</button>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-md py-xs pb-safe bg-surface dark:bg-surface-dim border-t border-outline-variant dark:border-outline shadow-[0px_-4px_12px_rgba(26,43,60,0.08)] rounded-t-xl">
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:bg-surface-container-high transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant dark:text-outline px-4 py-1 hover:bg-surface-container-high transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="fit_screen">fit_screen</span>
+<span class="font-label-caps text-label-caps">Scan</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-secondary-container dark:bg-on-secondary-fixed-variant text-on-secondary-container dark:text-secondary-fixed rounded-full px-4 py-1 transition-transform duration-200 active:scale-90" href="#">
+<span class="material-symbols-outlined" data-icon="contact_page">contact_page</span>
+<span class="font-label-caps text-label-caps">Directory</span>
+</a>
+</nav>
+</body></html>

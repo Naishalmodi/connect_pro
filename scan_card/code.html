@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#041627",
+                    "tertiary": "#001727",
+                    "on-secondary-container": "#00743a",
+                    "on-tertiary-fixed": "#001d31",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#3398da",
+                    "on-surface": "#191c1d",
+                    "surface-container": "#edeeef",
+                    "surface": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e1e3e4",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f3f4f5",
+                    "outline": "#74777d",
+                    "on-background": "#191c1d",
+                    "secondary-container": "#6bfe9c",
+                    "tertiary-fixed-dim": "#92ccff",
+                    "outline-variant": "#c4c6cd",
+                    "on-secondary-fixed-variant": "#005228",
+                    "surface-dim": "#d9dadb",
+                    "inverse-on-surface": "#f0f1f2",
+                    "secondary": "#006d37",
+                    "inverse-primary": "#b7c8de",
+                    "primary-fixed": "#d2e4fb",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#cce5ff",
+                    "on-primary-container": "#8192a7",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#44474c",
+                    "inverse-surface": "#2e3132",
+                    "on-secondary-fixed": "#00210c",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-tint": "#4f6073",
+                    "surface-bright": "#f8f9fa",
+                    "error-container": "#ffdad6",
+                    "background": "#f8f9fa",
+                    "primary-container": "#1a2b3c",
+                    "tertiary-container": "#002c47",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#38485a",
+                    "secondary-fixed": "#6bfe9c",
+                    "on-primary-fixed": "#0b1d2d",
+                    "on-tertiary-fixed-variant": "#004b73",
+                    "secondary-fixed-dim": "#4ae183"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "margin": "16px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "gutter": "12px",
+                    "base": "8px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h1": ["Inter"],
+                    "h3": ["Inter"],
+                    "body-md": ["Inter"],
+                    "h2": ["Inter"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h3": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .camera-overlay {
+            background: radial-gradient(circle, transparent 65%, rgba(4, 22, 39, 0.85) 100%);
+            background-color: rgba(4, 22, 39, 0.4);
+        }
+        .viewfinder-corner {
+            width: 32px;
+            height: 32px;
+            border-color: #ffffff;
+        }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-primary text-on-primary font-body-md overflow-hidden antialiased">
+<!-- Camera Background Simulator -->
+<div class="fixed inset-0 z-0">
+<img class="w-full h-full object-cover" data-alt="A high-resolution close-up of a premium, minimalist white business card sitting on a dark executive mahogany desk. The lighting is bright and focused, simulating a smartphone camera viewfinder experience with soft bokeh in the background. The aesthetic is professional, sharp, and high-tech, aligning with a corporate modern design system using deep blues and clean whites. The overall mood is precise and efficient for a high-performance business scanning tool." src="https://lh3.googleusercontent.com/aida-public/AB6AXuBZDrveywQJZgWtd-FOjJhJiUAItZWZ4li-9nQd4Ex1DCvz1HFQHIH5VFFEtJpCjsQhVupgp3QVqc_FmBzCvZlkC41xjmb9tYa0wu9SECglPIce0eFpir7LG6dESSPbcumYpTQTBldUricVI1HyyZnjF3pUn__YZvQtcZc5AluGvYeyVWQEjY8NNAln3LzhaIyH7wlHMX_NxpZZ8drBeXJReMsEIbxroDbDGTe84RYnze6PsSA7cFVb34YbJvMT0OcSGFdJLaYU1g4"/>
+</div>
+<!-- UI Overlay Shell -->
+<div class="fixed inset-0 z-10 flex flex-col justify-between">
+<!-- Top AppBar - Following JSON Logic -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-md h-16 transition-all duration-200">
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary/20 backdrop-blur-md text-white transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+</div>
+<div class="flex items-center gap-md">
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary/20 backdrop-blur-md text-white transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined" data-icon="flash_on">flash_on</span>
+</button>
+<button class="w-10 h-10 flex items-center justify-center rounded-full bg-primary/20 backdrop-blur-md text-white transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined" data-icon="settings">settings</span>
+</button>
+</div>
+</header>
+<!-- Viewfinder Central Area -->
+<main class="flex-grow flex flex-col items-center justify-center relative px-xl">
+<div class="camera-overlay absolute inset-0 pointer-events-none"></div>
+<!-- Viewfinder Brackets -->
+<div class="relative w-full aspect-[3/2] max-w-sm border-2 border-transparent pointer-events-none">
+<!-- Corners -->
+<div class="absolute top-0 left-0 viewfinder-corner border-t-4 border-l-4 rounded-tl-xl shadow-[0px_0px_8px_rgba(255,255,255,0.5)]"></div>
+<div class="absolute top-0 right-0 viewfinder-corner border-t-4 border-r-4 rounded-tr-xl shadow-[0px_0px_8px_rgba(255,255,255,0.5)]"></div>
+<div class="absolute bottom-0 left-0 viewfinder-corner border-b-4 border-l-4 rounded-bl-xl shadow-[0px_0px_8px_rgba(255,255,255,0.5)]"></div>
+<div class="absolute bottom-0 right-0 viewfinder-corner border-b-4 border-r-4 rounded-br-xl shadow-[0px_0px_8px_rgba(255,255,255,0.5)]"></div>
+<!-- Center Guide Line (Optional subtle OCR focus) -->
+<div class="absolute top-1/2 left-4 right-4 h-[1px] bg-white/20"></div>
+</div>
+<!-- OCR Status Text -->
+<div class="mt-lg z-20">
+<div class="bg-primary-container/80 backdrop-blur-md px-md py-sm rounded-full flex items-center gap-sm">
+<span class="material-symbols-outlined text-secondary text-[20px]" data-icon="info">info</span>
+<span class="font-body-md text-white">Align card within guides</span>
+</div>
+</div>
+</main>
+<!-- Bottom Controls -->
+<footer class="bg-gradient-to-t from-primary/90 to-transparent pt-xl pb-safe px-xl flex flex-col items-center gap-lg">
+<!-- Dynamic OCR Feedback Chips -->
+<div class="flex gap-sm overflow-x-auto w-full no-scrollbar justify-center">
+<span class="bg-tertiary-container/60 backdrop-blur-sm text-on-tertiary-container text-label-caps font-label-caps px-md py-xs rounded-full border border-outline-variant/20 whitespace-nowrap">TEXT DETECTED</span>
+<span class="bg-tertiary-container/60 backdrop-blur-sm text-on-tertiary-container text-label-caps font-label-caps px-md py-xs rounded-full border border-outline-variant/20 whitespace-nowrap">LOGO FOUND</span>
+</div>
+<div class="w-full flex items-center justify-between gap-xl mb-md">
+<!-- Gallery Button -->
+<button class="flex flex-col items-center justify-center gap-xs text-white transition-transform duration-200 active:scale-90">
+<div class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20">
+<span class="material-symbols-outlined" data-icon="image">image</span>
+</div>
+<span class="text-label-caps font-label-caps">GALLERY</span>
+</button>
+<!-- Shutter Button (FAB following JSON/Style Guidance) -->
+<button class="relative w-20 h-20 flex items-center justify-center transition-transform duration-200 active:scale-90 group">
+<div class="absolute inset-0 rounded-full border-4 border-white opacity-40 group-active:opacity-100 group-active:scale-110 transition-all"></div>
+<div class="w-16 h-16 rounded-full bg-secondary text-on-secondary flex items-center justify-center shadow-lg">
+<span class="material-symbols-outlined text-[32px]" data-icon="photo_camera" data-weight="fill">photo_camera</span>
+</div>
+</button>
+<!-- Last Scan Preview / History -->
+<button class="flex flex-col items-center justify-center gap-xs text-white transition-transform duration-200 active:scale-90">
+<div class="w-12 h-12 rounded-xl bg-white/10 backdrop-blur-md flex items-center justify-center border border-white/20 overflow-hidden">
+<img class="w-full h-full object-cover opacity-60" data-alt="A small thumbnail preview of a previously scanned business card in a professional setting. The image is dimly lit to indicate it is a background process or history item, maintaining the executive light-mode aesthetic of the main interface. The card features a minimalist logo and high-end typography." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA4rQFJmjVJ1Y7gnBls5m3TJbv4CaYTRNuyZNQfWBJ5MeqkAyuqllhhAiwdxC5eWGpUzgDOS6rbHuCOZ6VHPRTZS75xU-xyAH712lK_FKPOS_bpGQq7SQOqGVKKoM2GBeyAmTpgAOiO7wErbuNSdTiVVQiTZjoMk8RcsZBvcff7u8LUu7st-TlKqq1RmIj1FTW3CgkjcwaQvzuOnJFXHbxjmPqtrX8T5ZDvqZZwTXNOUhhIObdeAT27_TfMWxN91KuDqlRGUrDyPH8"/>
+</div>
+<span class="text-label-caps font-label-caps">RECENT</span>
+</button>
+</div>
+</footer>
+</div>
+<!-- Bottom Nav - Suppressed for Transactional/Task-Focused View per Rule -->
+<!-- (Suppressed as per: "suppress the navigation shell if the page intent is Task-Focused") -->
+</body></html>

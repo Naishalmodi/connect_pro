@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Review OCR Results - ConnectPro</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary": "#041627",
+                    "tertiary": "#001727",
+                    "on-secondary-container": "#00743a",
+                    "on-tertiary-fixed": "#001d31",
+                    "surface-container-lowest": "#ffffff",
+                    "on-tertiary-container": "#3398da",
+                    "on-surface": "#191c1d",
+                    "surface-container": "#edeeef",
+                    "surface": "#f8f9fa",
+                    "on-error-container": "#93000a",
+                    "surface-variant": "#e1e3e4",
+                    "on-error": "#ffffff",
+                    "error": "#ba1a1a",
+                    "surface-container-low": "#f3f4f5",
+                    "outline": "#74777d",
+                    "on-background": "#191c1d",
+                    "secondary-container": "#6bfe9c",
+                    "tertiary-fixed-dim": "#92ccff",
+                    "outline-variant": "#c4c6cd",
+                    "on-secondary-fixed-variant": "#005228",
+                    "surface-dim": "#d9dadb",
+                    "inverse-on-surface": "#f0f1f2",
+                    "secondary": "#006d37",
+                    "inverse-primary": "#b7c8de",
+                    "primary-fixed": "#d2e4fb",
+                    "on-secondary": "#ffffff",
+                    "tertiary-fixed": "#cce5ff",
+                    "on-primary-container": "#8192a7",
+                    "on-primary": "#ffffff",
+                    "on-surface-variant": "#44474c",
+                    "inverse-surface": "#2e3132",
+                    "on-secondary-fixed": "#00210c",
+                    "surface-container-highest": "#e1e3e4",
+                    "primary-fixed-dim": "#b7c8de",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-tint": "#4f6073",
+                    "surface-bright": "#f8f9fa",
+                    "error-container": "#ffdad6",
+                    "background": "#f8f9fa",
+                    "primary-container": "#1a2b3c",
+                    "tertiary-container": "#002c47",
+                    "on-tertiary": "#ffffff",
+                    "on-primary-fixed-variant": "#38485a",
+                    "secondary-fixed": "#6bfe9c",
+                    "on-primary-fixed": "#0b1d2d",
+                    "on-tertiary-fixed-variant": "#004b73",
+                    "secondary-fixed-dim": "#4ae183"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "xl": "32px",
+                    "margin": "16px",
+                    "xs": "4px",
+                    "sm": "8px",
+                    "lg": "24px",
+                    "gutter": "12px",
+                    "base": "8px",
+                    "md": "16px"
+            },
+            "fontFamily": {
+                    "body-lg": ["Inter"],
+                    "body-sm": ["Inter"],
+                    "h1": ["Inter"],
+                    "h3": ["Inter"],
+                    "body-md": ["Inter"],
+                    "h2": ["Inter"],
+                    "label-caps": ["Inter"]
+            },
+            "fontSize": {
+                    "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                    "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "h3": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                    "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                    "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                    "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+      .material-symbols-outlined {
+        font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #f8f9fa;
+      }
+    </style>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-background min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-md h-16 bg-surface dark:bg-surface-dim shadow-[0px_4px_12px_rgba(26,43,60,0.08)]">
+<div class="flex items-center gap-md">
+<button class="transition-all duration-200 active:scale-95 text-on-surface-variant">
+<span class="material-symbols-outlined" data-icon="close">close</span>
+</button>
+<h1 class="font-h2 text-h2 font-bold text-primary dark:text-primary-fixed">ConnectPro</h1>
+</div>
+<div class="w-8 h-8 rounded-full bg-surface-variant flex items-center justify-center overflow-hidden border border-outline-variant">
+<img alt="User" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWps-k7kdHr38EOb672egcpf973g0d6v3MOGu1B4sBgJlS4pXCLVTDQQkeflvMCLUI8KuZBeMkD_NaNzcGPsTn7mCQBHtH6NsyuHJEAecTOEJY9M_hYDDJWKx0nH1lX6ONdQ_m4YiAewdst8urhu9ehwIqXecqa5v4k4LFWZQ_yyhL38BDK72huzjk-XBrFD_aYhe54dtllmuATSAhGF0Vgg3ifIynLSNqJGlbrHAqVpf7kdcS603GrvhTWe7FNCFodc3f-W6rXqo"/>
+</div>
+</header>
+<main class="mt-20 px-margin max-w-xl mx-auto space-y-lg">
+<!-- Captured Image Section -->
+<section class="space-y-sm">
+<div class="flex justify-between items-end">
+<h2 class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Captured Card</h2>
+<span class="text-secondary font-body-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[16px]" data-icon="check_circle" style="font-variation-settings: 'FILL' 1;">check_circle</span>
+                    OCR Verified
+                </span>
+</div>
+<div class="relative group aspect-[1.586/1] w-full rounded-xl overflow-hidden shadow-[0px_4px_12px_rgba(26,43,60,0.08)] bg-surface-container-highest border border-outline-variant">
+<img class="w-full h-full object-cover grayscale-[0.2] contrast-[1.1]" data-alt="A professional white business card for Rahul Sharma, Sales Manager at ABC Pvt Ltd, held by a person in a brightly lit corporate office. The card has clean typography and a minimalist logo. The surrounding environment is high-end with soft natural lighting and a shallow depth of field, reflecting a premium executive trust aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuD8qD4fKepVT2z9y5mWdMjZUb7SL-Q9Xu8MzwkWAdrdackejqDd5tAlVyWIF_zR48GW-SoNxosSb1vrwG297De-0Pk_Z7cLgjYM8i-_J5WdPjQFHHMbS-caJA0GRjOicyvd784LxOcvdh-bhAg0JIvfTimwPqNJOD9dKuIoIqxLNGpXzdmqIaUWAQCDwVloQw6A2Qx5nJYK1xtl2ylVp0vDOOrHE0jULXDk55f-FJtkC-vQNAoyySnjrWrnh8ldA02BoyS2vADt5fA"/>
+<div class="absolute inset-0 bg-primary/10 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity">
+<span class="bg-surface/90 px-md py-sm rounded-full text-primary font-body-md shadow-lg flex items-center gap-sm">
+<span class="material-symbols-outlined" data-icon="zoom_in">zoom_in</span>
+                        View Original
+                    </span>
+</div>
+</div>
+</section>
+<!-- Form Section -->
+<section class="space-y-lg">
+<div class="flex items-center justify-between">
+<h2 class="font-h3 text-h3 text-primary">Contact Details</h2>
+<span class="font-body-sm text-outline">Verify extracted data</span>
+</div>
+<form class="space-y-md">
+<!-- Name Field -->
+<div class="relative">
+<label class="absolute -top-2 left-3 px-xs bg-surface text-label-caps text-outline font-label-caps z-10">Full Name</label>
+<div class="flex items-center w-full rounded-lg border border-primary bg-surface p-md focus-within:border-2 focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-outline mr-sm" data-icon="person">person</span>
+<input class="flex-1 bg-transparent border-none p-0 focus:ring-0 font-body-lg text-primary" type="text" value="Rahul Sharma"/>
+<span class="material-symbols-outlined text-secondary ml-sm" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<!-- Company Field -->
+<div class="relative">
+<label class="absolute -top-2 left-3 px-xs bg-surface text-label-caps text-outline font-label-caps z-10">Company</label>
+<div class="flex items-center w-full rounded-lg border border-outline-variant bg-surface p-md focus-within:border-2 focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-outline mr-sm" data-icon="corporate_fare">corporate_fare</span>
+<input class="flex-1 bg-transparent border-none p-0 focus:ring-0 font-body-lg text-primary" type="text" value="ABC Pvt Ltd"/>
+<span class="material-symbols-outlined text-secondary ml-sm" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<!-- Job Title Field -->
+<div class="relative">
+<label class="absolute -top-2 left-3 px-xs bg-surface text-label-caps text-outline font-label-caps z-10">Job Title</label>
+<div class="flex items-center w-full rounded-lg border border-outline-variant bg-surface p-md focus-within:border-2 focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-outline mr-sm" data-icon="badge">badge</span>
+<input class="flex-1 bg-transparent border-none p-0 focus:ring-0 font-body-lg text-primary" type="text" value="Sales Manager"/>
+<span class="material-symbols-outlined text-secondary ml-sm" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Phone Field -->
+<div class="relative">
+<label class="absolute -top-2 left-3 px-xs bg-surface text-label-caps text-outline font-label-caps z-10">Phone</label>
+<div class="flex items-center w-full rounded-lg border border-outline-variant bg-surface p-md focus-within:border-2 focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-outline mr-sm" data-icon="call">call</span>
+<input class="flex-1 bg-transparent border-none p-0 focus:ring-0 font-body-lg text-primary" type="tel" value="9876543210"/>
+<span class="material-symbols-outlined text-secondary ml-sm" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+<!-- Email Field -->
+<div class="relative">
+<label class="absolute -top-2 left-3 px-xs bg-surface text-label-caps text-outline font-label-caps z-10">Email</label>
+<div class="flex items-center w-full rounded-lg border border-outline-variant bg-surface p-md focus-within:border-2 focus-within:border-primary transition-all">
+<span class="material-symbols-outlined text-outline mr-sm" data-icon="mail">mail</span>
+<input class="flex-1 bg-transparent border-none p-0 focus:ring-0 font-body-lg text-primary" type="email" value="rahul@gmail.com"/>
+<span class="material-symbols-outlined text-secondary ml-sm" data-icon="verified" style="font-variation-settings: 'FILL' 1;">verified</span>
+</div>
+</div>
+</div>
+<!-- Tags / Category -->
+<div class="space-y-sm pt-sm">
+<label class="font-label-caps text-label-caps text-outline uppercase tracking-wider">Suggested Tags</label>
+<div class="flex flex-wrap gap-sm">
+<span class="bg-[#3498DB]/10 text-[#3498DB] px-md py-xs rounded-full font-body-sm border border-[#3498DB]/20">Sales</span>
+<span class="bg-[#3498DB]/10 text-[#3498DB] px-md py-xs rounded-full font-body-sm border border-[#3498DB]/20">ABC Pvt Ltd</span>
+<span class="bg-surface-container-high text-on-surface-variant px-md py-xs rounded-full font-body-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-[14px]" data-icon="add">add</span>
+                            Add Tag
+                        </span>
+</div>
+</div>
+</form>
+</section>
+<!-- OCR Feedback Toast (Simulated) -->
+<div class="bg-secondary-container/50 border border-secondary/20 p-md rounded-xl flex items-start gap-md">
+<span class="material-symbols-outlined text-secondary mt-1" data-icon="auto_awesome">auto_awesome</span>
+<div>
+<p class="font-h3 text-h3 text-on-secondary-fixed-variant !text-[14px]">Intelligence Feedback</p>
+<p class="font-body-sm text-on-secondary-fixed-variant/80">All 5 critical fields were detected with 99% confidence. Please review the company name for formatting.</p>
+</div>
+</div>
+</main>
+<!-- Sticky Footer Buttons -->
+<div class="fixed bottom-0 left-0 w-full bg-surface border-t border-outline-variant px-margin py-md flex flex-col gap-sm md:flex-row-reverse md:justify-center z-50 shadow-[0px_-4px_12px_rgba(26,43,60,0.08)]">
+<button class="w-full md:w-48 bg-secondary text-on-secondary font-h3 h-14 rounded-full flex items-center justify-center gap-sm transition-all duration-200 active:scale-[0.98] shadow-lg">
+<span class="material-symbols-outlined" data-icon="save" style="font-variation-settings: 'FILL' 1;">save</span>
+            Save Contact
+        </button>
+<button class="w-full md:w-48 border-2 border-primary text-primary font-h3 h-14 rounded-full flex items-center justify-center gap-sm transition-all duration-200 active:scale-[0.98]">
+<span class="material-symbols-outlined" data-icon="photo_camera">photo_camera</span>
+            Retake Scan
+        </button>
+</div>
+<!-- Bottom Navigation (Shared Component Integration) -->
+<!-- Suppression Logic: Suppressed as this is a Task-Focused sub-page (Review screen) -->
+</body></html>

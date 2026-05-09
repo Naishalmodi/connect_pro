@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&amp;family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+  </style>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "primary": "#041627",
+                  "tertiary": "#001727",
+                  "on-secondary-container": "#00743a",
+                  "on-tertiary-fixed": "#001d31",
+                  "surface-container-lowest": "#ffffff",
+                  "on-tertiary-container": "#3398da",
+                  "on-surface": "#191c1d",
+                  "surface-container": "#edeeef",
+                  "surface": "#f8f9fa",
+                  "on-error-container": "#93000a",
+                  "surface-variant": "#e1e3e4",
+                  "on-error": "#ffffff",
+                  "error": "#ba1a1a",
+                  "surface-container-low": "#f3f4f5",
+                  "outline": "#74777d",
+                  "on-background": "#191c1d",
+                  "secondary-container": "#6bfe9c",
+                  "tertiary-fixed-dim": "#92ccff",
+                  "outline-variant": "#c4c6cd",
+                  "on-secondary-fixed-variant": "#005228",
+                  "surface-dim": "#d9dadb",
+                  "inverse-on-surface": "#f0f1f2",
+                  "secondary": "#006d37",
+                  "inverse-primary": "#b7c8de",
+                  "primary-fixed": "#d2e4fb",
+                  "on-secondary": "#ffffff",
+                  "tertiary-fixed": "#cce5ff",
+                  "on-primary-container": "#8192a7",
+                  "on-primary": "#ffffff",
+                  "on-surface-variant": "#44474c",
+                  "inverse-surface": "#2e3132",
+                  "on-secondary-fixed": "#00210c",
+                  "surface-container-highest": "#e1e3e4",
+                  "primary-fixed-dim": "#b7c8de",
+                  "surface-container-high": "#e7e8e9",
+                  "surface-tint": "#4f6073",
+                  "surface-bright": "#f8f9fa",
+                  "error-container": "#ffdad6",
+                  "background": "#f8f9fa",
+                  "primary-container": "#1a2b3c",
+                  "tertiary-container": "#002c47",
+                  "on-tertiary": "#ffffff",
+                  "on-primary-fixed-variant": "#38485a",
+                  "secondary-fixed": "#6bfe9c",
+                  "on-primary-fixed": "#0b1d2d",
+                  "on-tertiary-fixed-variant": "#004b73",
+                  "secondary-fixed-dim": "#4ae183"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "xl": "32px",
+                  "margin": "16px",
+                  "xs": "4px",
+                  "sm": "8px",
+                  "lg": "24px",
+                  "gutter": "12px",
+                  "base": "8px",
+                  "md": "16px"
+          },
+          "fontFamily": {
+                  "body-lg": ["Inter"],
+                  "body-sm": ["Inter"],
+                  "h1": ["Inter"],
+                  "h3": ["Inter"],
+                  "body-md": ["Inter"],
+                  "h2": ["Inter"],
+                  "label-caps": ["Inter"]
+          },
+          "fontSize": {
+                  "body-lg": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "body-sm": ["12px", {"lineHeight": "16px", "fontWeight": "400"}],
+                  "h1": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                  "h3": ["18px", {"lineHeight": "24px", "fontWeight": "600"}],
+                  "body-md": ["14px", {"lineHeight": "20px", "fontWeight": "400"}],
+                  "h2": ["24px", {"lineHeight": "32px", "letterSpacing": "-0.01em", "fontWeight": "600"}],
+                  "label-caps": ["11px", {"lineHeight": "16px", "letterSpacing": "0.05em", "fontWeight": "600"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-secondary-container">
+<!-- Top Navigation Shell -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-md h-16 bg-surface dark:bg-surface-dim shadow-[0px_4px_12px_rgba(26,43,60,0.08)]">
+<div class="flex items-center gap-sm transition-all duration-200 active:scale-95 cursor-pointer">
+<span class="material-symbols-outlined text-on-surface-variant">arrow_back</span>
+</div>
+<h1 class="font-h2 text-h2 font-bold text-primary dark:text-primary-fixed">ConnectPro</h1>
+<div class="flex items-center gap-md">
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-variant transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-on-surface-variant">edit</span>
+</button>
+<button class="flex items-center justify-center w-10 h-10 rounded-full hover:bg-surface-variant transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-error">delete</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-margin max-w-2xl mx-auto space-y-lg">
+<!-- Profile Header Card -->
+<section class="bg-surface-container-lowest rounded-xl p-lg shadow-[0px_4px_12px_rgba(26,43,60,0.08)]">
+<div class="flex flex-col items-center text-center space-y-sm">
+<div class="relative w-24 h-24 mb-sm">
+<img class="w-full h-full object-cover rounded-full border-2 border-outline-variant" data-alt="A professional headshot of a middle-aged South Asian male executive with a warm smile. He is wearing a sharp charcoal business suit against a minimalist, bright office background with soft bokeh. The lighting is crisp and modern, emphasizing professional clarity and executive trust in a high-key light mode style." src="https://lh3.googleusercontent.com/aida-public/AB6AXuB0cXkMEXfK4LrSoEWD6xrgxgFElp7rrLtzs-LpXpuLbKPEP40_yMYI1esuRwaxq9XKQIOWgbnlH2ddQUOwdRGfH6obB30L-CWVWsUmgkElBaxydNInGHib9wjBzlBIk-H1ySTv-bNPkFf7UUbJ1TJpqgekf-BQpnOy2Ydo2J64uJRw4sQGyiSkaqX83dBsGE6sHIBbgbQ7YQlIW4G3W6rDDNvSO0JavfZTM46cx6bzAvzm9M0ls0T1mEXfRqYCGrvZC64s9kOFe0E"/>
+<div class="absolute -bottom-1 -right-1 bg-surface-container-lowest p-xs rounded-full shadow-sm">
+<img class="w-8 h-8 object-contain rounded-md" data-alt="A minimalist logo for a tech corporation, featuring clean geometric lines in primary navy and white. The logo sits on a pristine white background, representing corporate modernism and digital precision. The aesthetic is utilitarian-premium, focusing on functional clarity and professional branding." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDDCjyU9B8TMV2SreRdNssqh8XxI0B4OHQFz52j-xOuIzNWaxPHxRToW-09BsWeyW_aH9EUv7mmjEgvkUN7Y4swJIbyK1p-5sOheuugf6KB1pWTl9g-A6YA6bTX1u06bnZFomnvhbem2U14_JzdT6T5GQfNb1sYpgVrzkSvRjdlzQvYwR78QkVYC0nNOYMOJFxsAE660MilE4EMx4vVhT-Zz06l4hLr4zk-RgLCh7CStocRjvpwFtqP9vMEtT200-k3RO_MK7xMh7c"/>
+</div>
+</div>
+<h2 class="font-h1 text-h1 text-primary">Rahul Sharma</h2>
+<p class="font-h3 text-h3 text-on-surface-variant">Sales Manager</p>
+<span class="px-sm py-xs bg-[#3498DB]/10 text-[#3498DB] font-label-caps text-label-caps rounded-sm">Lead • Tech Solutions</span>
+</div>
+<!-- LinkedIn CTA -->
+<button class="mt-xl w-full flex items-center justify-center gap-sm bg-primary text-on-primary py-md px-lg rounded-lg font-h3 transition-all duration-200 active:scale-95">
+<svg class="w-5 h-5 fill-current" viewbox="0 0 24 24"><path d="M19 0h-14c-2.761 0-5 2.239-5 5v14c0 2.761 2.239 5 5 5h14c2.762 0 5-2.239 5-5v-14c0-2.761-2.238-5-5-5zm-11 19h-3v-11h3v11zm-1.5-12.268c-.966 0-1.75-.79-1.75-1.764s.784-1.764 1.75-1.764 1.75.79 1.75 1.764-.783 1.764-1.75 1.764zm13.5 12.268h-3v-5.604c0-3.368-4-3.113-4 0v5.604h-3v-11h3v1.765c1.396-2.586 7-2.777 7 2.476v6.759z"></path></svg>
+        Search on LinkedIn
+      </button>
+</section>
+<!-- Contact Info Section -->
+<section class="grid grid-cols-1 md:grid-cols-2 gap-md">
+<!-- Phone -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(26,43,60,0.08)] flex items-start gap-md">
+<div class="p-sm bg-surface-variant rounded-lg">
+<span class="material-symbols-outlined text-primary">call</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<span class="font-label-caps text-label-caps text-outline uppercase block mb-xs">Phone</span>
+<p class="font-body-lg text-body-lg text-on-surface truncate">+1 (555) 012-3456</p>
+</div>
+</div>
+<!-- Email -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(26,43,60,0.08)] flex items-start gap-md">
+<div class="p-sm bg-surface-variant rounded-lg">
+<span class="material-symbols-outlined text-primary">mail</span>
+</div>
+<div class="flex-1 overflow-hidden">
+<span class="font-label-caps text-label-caps text-outline uppercase block mb-xs">Email</span>
+<p class="font-body-lg text-body-lg text-on-surface truncate">rahul.sharma@techsolutions.com</p>
+</div>
+</div>
+<!-- Address -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(26,43,60,0.08)] flex items-start gap-md md:col-span-2">
+<div class="p-sm bg-surface-variant rounded-lg">
+<span class="material-symbols-outlined text-primary">location_on</span>
+</div>
+<div class="flex-1">
+<span class="font-label-caps text-label-caps text-outline uppercase block mb-xs">Company Address</span>
+<p class="font-body-lg text-body-lg text-on-surface">1200 Innovation Drive, Suite 400<br/>San Francisco, CA 94103</p>
+</div>
+</div>
+</section>
+<!-- Export & Share Section (Bento Grid Style) -->
+<section class="grid grid-cols-1 md:grid-cols-3 gap-md">
+<div class="md:col-span-2 bg-surface-container-lowest p-lg rounded-xl shadow-[0px_4px_12px_rgba(26,43,60,0.08)] flex flex-col justify-between">
+<div>
+<h3 class="font-h2 text-h2 text-primary mb-sm">Export &amp; Share</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-lg">Share Rahul's contact details instantly via a secure vCard QR code or export to your CRM.</p>
+</div>
+<div class="flex gap-sm">
+<button class="flex-1 bg-secondary text-on-secondary py-sm rounded-lg font-h3 transition-all duration-200 active:scale-95">Save Contact</button>
+<button class="p-sm border border-outline-variant rounded-lg hover:bg-surface-variant transition-all duration-200 active:scale-95">
+<span class="material-symbols-outlined text-primary">share</span>
+</button>
+</div>
+</div>
+<!-- QR Code Container -->
+<div class="bg-surface-container-lowest p-md rounded-xl shadow-[0px_4px_12px_rgba(26,43,60,0.08)] flex flex-col items-center justify-center">
+<div class="bg-white p-sm rounded-lg border border-outline-variant mb-sm">
+<img class="w-32 h-32 object-cover" data-alt="A high-quality, high-contrast black and white QR code displayed on a clean white digital background. The QR code is framed with digital bracketed corners in a subtle grey, suggesting a high-tech scanning interface. The surrounding lighting is soft and neutral, maintaining a professional and executive aesthetic for a business networking application." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAMMyTRq7uzn6rz2S2waNvhmIJ5RQaLR_t14oj5eDg84VgjnMeumSDsr5BUBGSOWrlX0JJCMy87ewhpRlmMvLYjtld5zD2TWD9mnGKFRb0glAn2j3UfgM87cwxtSTL5Wo0H9H6yu0-dlqbaiSQHsKDxyEAZv9nPqTGyt31ak868v08xHaTmRH68GoSem5mx_xXc3kE3GQAZiN6kH41H7pI4KGks3ys_gUaa6q4xTr7OReWrPDwxk0jlzf5C9bPTKzhwu6nuc4FKBfs"/>
+</div>
+<span class="font-label-caps text-label-caps text-outline">SCAN VCARD</span>
+</div>
+</section>
+</main>
+<!-- Bottom Navigation Shell (Inactive context for specific contact view) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-md py-xs pb-safe bg-surface dark:bg-surface-dim border-t border-outline-variant shadow-[0px_-4px_12px_rgba(26,43,60,0.08)] rounded-t-xl md:hidden">
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 transition-transform duration-200 active:scale-90 cursor-pointer">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-label-caps text-label-caps">Dashboard</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant px-4 py-1 transition-transform duration-200 active:scale-90 cursor-pointer">
+<span class="material-symbols-outlined">fit_screen</span>
+<span class="font-label-caps text-label-caps">Scan</span>
+</div>
+<div class="flex flex-col items-center justify-center bg-secondary-container text-on-secondary-container rounded-full px-4 py-1 transition-transform duration-200 active:scale-90 cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">contact_page</span>
+<span class="font-label-caps text-label-caps">Directory</span>
+</div>
+</nav>
+<!-- Desktop FAB Suppressed as per context rules for Detail screen -->
+</body></html>
